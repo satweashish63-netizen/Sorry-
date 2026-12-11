@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>माफ कर ना, अनिषू ❤️</title>
+
+  <!-- Google Fonts: Noto Sans Devanagari, Tiro Devanagari Marathi & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-deep: #0b0106;
+      --bg-mid: #280616;
+      --bg-plum: #160312;
+      --rose: #ff2e63;
+      --rose-glow: #ff5c8a;
+      --gold: #f7ce76;
+      --blush: #ffd6e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #3a0920 0%, #1d0410 48%, #090105 100%);
+      color: #fff5f8;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .font-poetic { font-family: 'Tiro Devanagari Marathi', serif; }
+    .font-en { font-family: 'Poppins', sans-serif; }
+
+    /* ================= COSMIC AURORA NEBULA LAYERS ================= */
+    .aurora-layer {
+      position: fixed;
+      inset: -25%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(255, 46, 99, 0.24) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(190, 24, 93, 0.22) 0%, transparent 52%),
+        radial-gradient(ellipse at 50% 50%, rgba(247, 206, 118, 0.08) 0%, transparent 45%);
+      filter: blur(45px);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+      transition: background 1.2s ease, opacity 1.2s ease;
+    }
+    body.peace-mode .aurora-layer {
+      background:
+        radial-gradient(ellipse at 30% 30%, rgba(247, 206, 118, 0.34) 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 65%, rgba(255, 117, 160, 0.32) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 50%, rgba(255, 214, 224, 0.18) 0%, transparent 50%);
+    }
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-3%, -2%, 0) scale(1) rotate(0deg); }
+      100% { transform: translate3d(3%, 3%, 0) scale(1.08) rotate(5deg); }
+    }
+
+    /* ================= FULLSCREEN 60FPS MULTI-LAYER HEARTS CANVAS ================= */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ================= TOP FIXED HEADER ================= */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      padding: 0 14px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .top-header > * { pointer-events: auto; }
+
+    /* Top-Left: English-Only "Music" Button */
+    .music-btn {
+      background: rgba(28, 5, 16, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 148, 178, 0.42);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5), 0 0 14px rgba(255, 46, 99, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .music-btn:active { transform: scale(0.93); }
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+    .eq-bar {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(to top, #ff2e63, #ffd6e0);
+    }
+    .music-playing .eq-bar:nth-child(1) { animation: eqBounce 0.52s infinite alternate ease-in-out; }
+    .music-playing .eq-bar:nth-child(2) { animation: eqBounce 0.4s 0.1s infinite alternate ease-in-out; }
+    .music-playing .eq-bar:nth-child(3) { animation: eqBounce 0.62s 0.05s infinite alternate ease-in-out; }
+    .music-playing .eq-bar:nth-child(4) { animation: eqBounce 0.48s 0.16s infinite alternate ease-in-out; }
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    /* Top-Right: Ultra-Highlighted "Made by Ashu ✨" Holographic Badge */
+    .ashu-badge-wrap {
+      position: relative;
+      padding: 2px;
+      border-radius: 9999px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(255, 46, 99, 0.85), 0 0 36px rgba(247, 206, 118, 0.45);
+      animation: ashuHeartbeat 2.2s ease-in-out infinite;
+    }
+    .ashu-badge-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -120%;
+      background: conic-gradient(from 0deg, #ff1e56, #f7ce76, #ff85a2, #ffffff, #ff1e56);
+      animation: spinBorder 2.8s linear infinite;
+    }
+    .ashu-badge {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.45px;
+      color: #fff;
+      background: linear-gradient(125deg, #4b0824, #9e1243, #4b0824);
+      overflow: hidden;
+    }
+    .ashu-badge::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -80%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78), transparent);
+      transform: rotate(24deg);
+      animation: badgeShimmer 2.5s ease-in-out infinite;
+    }
+    @keyframes spinBorder {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes ashuHeartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.07); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.05); }
+      60% { transform: scale(1); }
+    }
+    @keyframes badgeShimmer {
+      0% { left: -80%; }
+      55%, 100% { left: 145%; }
+    }
+
+    /* ================= 3D MULTI-PAGE STAGE (17 PAGES) ================= */
+    #pageStage {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      perspective: 1600px;
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+
+    .app-page {
+      position: absolute;
+      inset: 0;
+      padding: 64px 14px 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      transform: translate3d(0, 0, -220px) rotateY(30deg) scale(0.86);
+      transition:
+        opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .app-page.page-prev {
+      transform: translate3d(-65px, 0, -200px) rotateY(-28deg) scale(0.86);
+    }
+    .app-page.page-next {
+      transform: translate3d(65px, 0, -200px) rotateY(28deg) scale(0.86);
+    }
+    .app-page.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    }
+    .app-page[data-page="1"] {
+      padding: 64px 16px 24px;
+    }
+
+    /* 3D Glass Panel */
+    .glass-panel {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(155deg, rgba(50, 10, 30, 0.78), rgba(16, 3, 10, 0.88));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 152, 182, 0.34);
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(255, 46, 99, 0.16),
+        inset 0 1px 0 rgba(255, 224, 234, 0.22);
+      border-radius: 26px;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    .inner-scroll {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 92, 138, 0.5) transparent;
+    }
+    .inner-scroll::-webkit-scrollbar { width: 4px; }
+    .inner-scroll::-webkit-scrollbar-thumb { background: rgba(255, 92, 138, 0.5); border-radius: 99px; }
+
+    /* ================= BOTTOM NAVIGATION + GLOWING HEART PROGRESS ================= */
+    #bottomNav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 8px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(to top, rgba(11, 1, 6, 0.94) 55%, transparent);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    #bottomNav.hidden-nav {
+      opacity: 0;
+      transform: translateY(32px);
+      pointer-events: none;
+    }
+
+    .progress-track {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #ff2e63, #ff758f, #f7ce76);
+      box-shadow: 0 0 12px rgba(255, 46, 99, 0.85);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .progress-heart {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 13px;
+      filter: drop-shadow(0 0 8px #ff2e63);
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .nav-btn {
+      background: rgba(44, 9, 26, 0.84);
+      border: 1px solid rgba(255, 148, 178, 0.38);
+      color: #ffe8ef;
+      padding: 9px 17px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-btn:active:not(:disabled) { transform: scale(0.93); }
+    .nav-btn:disabled { opacity: 0.35; pointer-events: none; }
+    .nav-btn-next {
+      background: linear-gradient(135deg, #ff2e63, #ff658e);
+      border-color: rgba(255, 214, 224, 0.55);
+      box-shadow: 0 6px 22px rgba(255, 46, 99, 0.5);
+    }
+
+    /* ================= PAGE 1: 3D PARTICLE HEART & BULLETPROOF FINGERPRINT ================= */
+    #heart3dCanvas {
+      width: 160px;
+      height: 140px;
+      display: block;
+      filter: drop-shadow(0 0 18px rgba(255, 46, 99, 0.85));
+    }
+
+    .fp-btn {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255, 46, 99, 0.28) 0%, rgba(16, 3, 10, 0.92) 76%);
+      border: 1.5px solid rgba(255, 148, 178, 0.5);
+      box-shadow: 0 0 36px rgba(255, 46, 99, 0.38), inset 0 0 24px rgba(255, 46, 99, 0.25);
+      cursor: pointer;
+      touch-action: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .fp-btn.holding {
+      transform: scale(0.93);
+      box-shadow: 0 0 54px rgba(255, 46, 99, 0.9), inset 0 0 30px rgba(255, 148, 178, 0.55);
+    }
+    .fp-ring-svg {
+      position: absolute;
+      inset: -8px;
+      width: calc(100% + 16px);
+      height: calc(100% + 16px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .fp-ring-progress {
+      stroke-dasharray: 352;
+      stroke-dashoffset: 352;
+      filter: drop-shadow(0 0 10px #ff2e63);
+    }
+    .fp-beam {
+      position: absolute;
+      width: 64%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ffd6e0, #ff2e63, #ffd6e0, transparent);
+      box-shadow: 0 0 12px #ff2e63;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .fp-btn.holding .fp-beam {
+      opacity: 1;
+      animation: scanBeam 0.6s ease-in-out infinite alternate;
+    }
+    @keyframes scanBeam {
+      0% { transform: translateY(-22px); }
+      100% { transform: translateY(22px); }
+    }
+
+    /* ================= PAGE 2: 3D WAX-SEAL ENVELOPE (SINGLE-TAP GUARANTEED) ================= */
+    .envelope-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, #430c28 0%, #19040f 100%);
+      border: 1px solid rgba(255, 148, 178, 0.42);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 46, 99, 0.16);
+      overflow: hidden;
+      min-height: 235px;
+      max-height: calc(100dvh - 175px);
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      flex-direction: column;
+      transition: min-height 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 122px;
+      background: linear-gradient(180deg, #691440 0%, #34081f 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .wax-seal {
+      position: absolute;
+      top: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0 16px;
+      height: 46px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #ff5c8a, #b30d39 70%, #68051f);
+      border: 2px solid rgba(247, 206, 118, 0.88);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 46, 99, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff6e5;
+      z-index: 5;
+      transition: transform 0.4s ease, opacity 0.35s ease;
+      cursor: pointer;
+    }
+    .envelope-open-btn {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #ff2e63, #ff658e);
+      border: 1px solid rgba(255, 224, 234, 0.65);
+      box-shadow: 0 6px 22px rgba(255, 46, 99, 0.55);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.35s ease;
+    }
+    .envelope-open-btn:active { transform: translateX(-50%) scale(0.94); }
+
+    .envelope-shell.opened {
+      cursor: default;
+    }
+    .envelope-shell.opened .envelope-flap {
+      transform: rotateX(180deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .envelope-shell.opened .wax-seal,
+    .envelope-shell.opened .envelope-open-btn {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+      pointer-events: none;
+    }
+    .letter-body {
+      opacity: 0;
+      max-height: 0;
+      padding: 0 20px;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .envelope-shell.opened .letter-body {
+      opacity: 1;
+      max-height: calc(100dvh - 190px);
+      padding: 20px 20px 24px;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* ================= PAGE 3: TRUE 3D COVERFLOW QUOTE CAROUSEL ================= */
+    .coverflow-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 310px;
+      perspective: 1100px;
+      transform-style: preserve-3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+    .cf-card {
+      position: absolute;
+      width: 82%;
+      max-width: 340px;
+      height: 270px;
+      border-radius: 24px;
+      padding: 20px 18px;
+      background: linear-gradient(155deg, rgba(72, 14, 44, 0.9), rgba(20, 4, 13, 0.95));
+      border: 1px solid rgba(255, 160, 190, 0.38);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, box-shadow 0.55s ease;
+      cursor: pointer;
+    }
+    .cf-card.cf-active {
+      border-color: rgba(247, 206, 118, 0.72);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 46, 99, 0.38);
+    }
+
+    /* ================= PAGE 4: 3D PHOTO WALL (POLAROID RING & LIGHTBOX) ================= */
+    .photo-wall-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 295px;
+      perspective: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+    .photo-wall-stage:active { cursor: grabbing; }
+    .photo-ring {
+      position: relative;
+      width: 158px;
+      height: 214px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .polaroid-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 7px 7px 30px;
+      background: linear-gradient(160deg, #fff7fa 0%, #ffe3ec 100%);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 46, 99, 0.32);
+      border: 1.5px solid rgba(247, 206, 118, 0.72);
+      display: flex;
+      flex-direction: column;
+      backface-visibility: visible;
+      cursor: pointer;
+    }
+    .polaroid-img-wrap {
+      width: 100%;
+      flex: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #2d0719 0%, #0e0208 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+    .polaroid-cap {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      right: 6px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #4b0824;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .photo-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(9, 1, 5, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .photo-lightbox.open { display: flex; }
+    .lightbox-frame {
+      width: 100%;
+      max-width: 460px;
+      max-height: 74dvh;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #14030c;
+      border: 1.5px solid rgba(247, 206, 118, 0.68);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 46, 99, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-frame img {
+      width: 100%;
+      height: 100%;
+      max-height: 74dvh;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ================= PAGES 5-14: 3D SCRATCH-TO-REVEAL VIDEO CARD ================= */
+    .scratch-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 36dvh;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0b0106;
+      border: 1.5px solid rgba(247, 206, 118, 0.54);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 46, 99, 0.25);
+    }
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .scratch-canvas.revealed {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    /* ================= PAGE 15: 3D FLIP PROMISE CARDS ================= */
+    .flip-card {
+      perspective: 1000px;
+      height: 124px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .flip-front {
+      background: linear-gradient(155deg, rgba(68, 14, 42, 0.86), rgba(22, 5, 14, 0.94));
+      border: 1px solid rgba(255, 148, 178, 0.38);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, rgba(112, 20, 62, 0.94), rgba(36, 7, 22, 0.96));
+      border: 1.5px solid rgba(247, 206, 118, 0.65);
+      box-shadow: 0 0 22px rgba(255, 46, 99, 0.4);
+    }
+
+    /* ================= PAGE 16: 3D CANDLE & PEACE TRANSFORMATION ================= */
+    .candle-stage {
+      position: relative;
+      height: 185px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+    .candle-halo {
+      position: absolute;
+      top: 0;
+      width: 155px;
+      height: 155px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 198, 92, 0.48) 0%, rgba(255, 70, 110, 0.16) 50%, transparent 72%);
+      animation: haloGlow 1.9s ease-in-out infinite alternate;
+      transition: opacity 0.6s ease;
+    }
+    @keyframes haloGlow {
+      0% { transform: scale(0.94); opacity: 0.78; }
+      100% { transform: scale(1.12); opacity: 1; }
+    }
+    .candle-flame {
+      width: 28px;
+      height: 50px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 72%, #fffbe6 0%, #ffd166 40%, #ff7b00 78%, rgba(255, 46, 99, 0.75) 100%);
+      box-shadow: 0 0 26px #ff9e00, 0 0 48px rgba(255, 123, 0, 0.7);
+      transform-origin: bottom center;
+      animation: flameDance 0.42s ease-in-out infinite alternate;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      margin-bottom: -4px;
+      z-index: 3;
+    }
+    @keyframes flameDance {
+      0% { transform: scaleY(0.94) rotate(-2.5deg); }
+      100% { transform: scaleY(1.07) rotate(2.5deg); }
+    }
+    .candle-wick { width: 3px; height: 11px; background: #2b1d1d; border-radius: 2px; z-index: 2; }
+    .candle-body {
+      width: 56px; height: 98px;
+      border-radius: 12px 12px 8px 8px;
+      background: linear-gradient(90deg, #f3d5de 0%, #fff5f8 38%, #e4b5c4 100%);
+      box-shadow: inset 0 8px 14px rgba(255, 175, 195, 0.5), 0 14px 28px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+    }
+    .candle-plate {
+      width: 108px; height: 14px; border-radius: 50%;
+      background: linear-gradient(90deg, #5e1836, #b55377, #5e1836);
+      margin-top: -5px;
+    }
+    .candle-stage.extinguished .candle-flame,
+    .candle-stage.extinguished .candle-halo {
+      opacity: 0;
+      transform: scale(0.15);
+    }
+    .smoke-puff {
+      position: absolute;
+      top: 56px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 228, 236, 0.6);
+      filter: blur(5px);
+      animation: smokeRise 1.6s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes smokeRise {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 0.85; }
+      100% { transform: translate(var(--sx), -78px) scale(2.5); opacity: 0; }
+    }
+
+    /* ================= PAGE 17: GRAND 3D FINALE ================= */
+    .btn-forgive {
+      background: linear-gradient(135deg, #ff1e56 0%, #ff5c8a 55%, #f7ce76 100%);
+      color: #fff;
+      box-shadow: 0 12px 32px rgba(255, 46, 99, 0.6), 0 0 26px rgba(247, 206, 118, 0.4);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    #btnAngry {
+      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Cosmic Aurora Nebula Layer -->
+  <div class="aurora-layer"></div>
+
+  <!-- Fullscreen 60fps 3-Layer 96 Hearts + Petals + Stardust + Shooting Stars + Fireworks Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- ================= FIXED TOP HEADER ================= -->
+  <header class="top-header">
+    <!-- Top-Left: English-Only "Music" Toggle Button -->
+    <button id="musicBtn" type="button" class="music-btn rounded-full px-3.5 py-1.5 flex items-center gap-2 text-xs font-en font-semibold text-pink-100" aria-label="Toggle Music">
+      <div id="eqBars" class="eq-bars">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+      <span id="musicIcon" class="text-[13px]">🔇</span>
+      <span>Music</span>
+    </button>
+
+    <!-- Top-Right: Ultra-Highlighted "Made by Ashu ✨" Holographic Badge -->
+    <div class="ashu-badge-wrap" aria-label="Made by Ashu">
+      <div class="ashu-badge">
+        <span>Made by Ashu</span>
+        <span>✨</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 17-PAGE 3D STAGE ================= -->
+  <main id="pageStage">
+
+    <!-- PAGE 1: 3D CRYSTAL PARTICLE HEART PORTAL & BULLETPROOF FINGERPRINT UNLOCK -->
+    <section class="app-page active" data-page="1">
+      <div class="glass-panel tilt-card px-6 py-6 text-center flex flex-col items-center">
+        <canvas id="heart3dCanvas" width="320" height="280"></canvas>
+
+        <h1 class="font-poetic text-2xl sm:text-3xl font-bold text-pink-50 mt-1 mb-1.5">
+          अनिषूसाठी एक खास निरोप ❤️
+        </h1>
+        <p class="text-xs sm:text-sm text-pink-200/90 mb-5 leading-relaxed">
+          माझ्या मनातलं सगळं ऐकण्यासाठी खाली बोट दाबून धर...
+        </p>
+
+        <button id="fpBtn" type="button" class="fp-btn" oncontextmenu="return false" aria-label="अनलॉक करण्यासाठी बोट दाबून धर">
+          <svg class="fp-ring-svg" viewBox="0 0 128 128">
+            <circle cx="64" cy="64" r="56" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="4" />
+            <circle id="fpRing" class="fp-ring-progress" cx="64" cy="64" r="56" fill="none"
+                    stroke="url(#fpGrad)" stroke-width="5" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="fpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7ce76" />
+                <stop offset="50%" stop-color="#ff2e63" />
+                <stop offset="100%" stop-color="#ffd6e0" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="fp-beam"></div>
+          <svg class="w-12 h-12 text-pink-100 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+            <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+            <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+            <path d="M2 12a10 10 0 0 1 18-6" />
+            <path d="M2 16h.01" />
+            <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+            <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+            <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+            <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+          </svg>
+        </button>
+
+        <p id="fpHint" class="mt-4 text-xs text-amber-200/95 min-h-[18px]">
+          १.२ सेकंद बोट दाबून धर ✨
+        </p>
+
+        <button id="fpFallbackLink" type="button" class="mt-2.5 text-[11px] text-pink-200/75 underline underline-offset-4 hover:text-amber-200 transition cursor-pointer">
+          जर स्कॅन होत नसेल तर इथे टॅप कर ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: 3D WAX-SEAL ENVELOPE & LONG MARATHI SORRY LETTER (SINGLE-TAP OPEN) -->
+    <section class="app-page page-next" data-page="2">
+      <div class="text-center mb-3">
+        <span class="text-[11px] text-amber-200/90 tracking-wide">मनापासून एक प्रामाणिक माफी</span>
+        <h2 class="font-poetic text-2xl font-bold text-pink-50">माझ्या मनातलं पत्र 💌</h2>
+      </div>
+
+      <div id="envelopeShell" class="envelope-shell" role="button" tabindex="0" aria-label="पत्र उघडण्यासाठी टॅप कर">
+        <div class="envelope-flap"></div>
+        <div id="waxSeal" class="wax-seal">अनिषू ❤️</div>
+        <button id="btnOpenEnvelope" type="button" class="envelope-open-btn">
+          💌 एकदा टॅप करून पत्र उघडा
+        </button>
+
+        <div class="letter-body inner-scroll text-[14px] leading-relaxed text-pink-50/95 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-pink-300/25 pb-2">
+            <span class="font-poetic text-xl text-amber-200 font-semibold">प्रिय अनिषू,</span>
+            <span class="text-[11px] text-pink-300/85">फक्त तुझ्यासाठी ❤️</span>
+          </div>
+          <p>
+            काल माझ्याकडून जी चूक झाली, त्याबद्दल मला स्वतःवरच खूप राग आला आहे. मला कोणतीही सबब द्यायची नाही—चूक पूर्णपणे माझीच होती आणि ती मी मनापासून मान्य करतो.
+          </p>
+          <p>
+            तू रागावलीस ना अनिषू, की अख्खं जग थांबल्यासारखं वाटतं. तुझा अबोला मला आतून खूप बोचतो. तुझ्या डोळ्यांत माझ्यामुळे जरासुद्धा दुःख यावं, हे मला कधीच सहन होणार नाही.
+          </p>
+          <p>
+            तुझ्या चेहऱ्यावरचं ते निरागस हसूच माझं सगळं सुख आहे. मी तुला मनापासून वचन देतो, पुढे कधीच अशी चूक पुन्हा होऊ देणार नाही. प्लीज या वेड्या आशुला एकदा माफ कर ना... ❤️
+          </p>
+          <div class="pt-1 text-right font-poetic text-base text-amber-200">
+            — कायम तुझाच, आशु ✨
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: TRUE 3D COVERFLOW QUOTE CAROUSEL (6 LONG MARATHI QUOTES) -->
+    <section class="app-page page-next" data-page="3">
+      <div class="text-center mb-2">
+        <span class="text-[11px] text-amber-200/90">डावीकडे-उजवीकडे स्वाईप कर ✨</span>
+        <h2 class="font-poetic text-2xl font-bold text-pink-50">माझ्या काळजातल्या भावना 🌹</h2>
+      </div>
+
+      <div id="coverflowStage" class="coverflow-stage"></div>
+
+      <div class="flex items-center gap-4 mt-2">
+        <button id="cfPrev" type="button" class="nav-btn text-xs px-4 py-1.5">← आधीचं</button>
+        <span id="cfCounter" class="font-en text-xs text-amber-200 font-semibold">1 / 6</span>
+        <button id="cfNext" type="button" class="nav-btn text-xs px-4 py-1.5">पुढचं →</button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: 3D PHOTO WALL (6 POLAROID MEMORIES) -->
+    <section class="app-page page-next" data-page="4">
+      <div class="text-center mb-1">
+        <span class="text-[11px] text-amber-200/90">बोटाने फिरव किंवा फोटोवर टॅप करून मोठा बघ ✨</span>
+        <h2 class="font-poetic text-xl sm:text-2xl font-bold text-pink-50">आपल्या गोड आठवणींची 3D गॅलरी ✨</h2>
+      </div>
+
+      <div id="photoWallStage" class="photo-wall-stage">
+        <div id="photoRing" class="photo-ring"></div>
+      </div>
+
+      <div class="flex items-center gap-3 mt-2">
+        <button id="pwPrev" type="button" class="nav-btn text-sm px-4 py-1.5" aria-label="मागचा फोटो">‹</button>
+        <button id="pwToggle" type="button" class="nav-btn text-xs px-4 py-1.5">⏸ थांबवा</button>
+        <button id="pwNext" type="button" class="nav-btn text-sm px-4 py-1.5" aria-label="पुढचा फोटो">›</button>
+      </div>
+    </section>
+
+    <!-- PAGES 5 TO 14: 10 DEDICATED SCRATCH-TO-REVEAL VIDEO PAGES (INJECTED BY JS) -->
+
+    <!-- PAGE 15: 3D FLIP PROMISE CARDS (6 MARATHI PROMISES) -->
+    <section class="app-page page-next" data-page="15">
+      <div class="w-full max-w-[440px] flex flex-col items-center">
+        <div class="text-center mb-3">
+          <span class="text-[11px] text-amber-200/90">प्रत्येक कार्डवर टॅप करून उलटवून बघ ✨</span>
+          <h2 class="font-poetic text-2xl font-bold text-pink-50">माझी तुला वचनं ❤️</h2>
+        </div>
+        <div id="promiseGrid" class="grid grid-cols-2 gap-2.5 w-full"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 16: 3D "रागाची ज्योत विझव" CANDLE & PEACE TRANSFORMATION -->
+    <section class="app-page page-next" data-page="16">
+      <div class="glass-panel tilt-card px-6 py-6 text-center flex flex-col items-center">
+        <span class="text-[11px] text-amber-200/90 mb-1">एक शांत आणि गोड क्षण</span>
+        <h2 class="font-poetic text-2xl font-bold text-pink-50 mb-2">रागाची ज्योत विझव 🕯️</h2>
+        <p id="candlePrompt" class="text-xs sm:text-sm text-pink-100/85 leading-relaxed mb-3">
+          मेणबत्तीवर किंवा खालील बटणावर टॅप करून सगळा राग विझवून टाक...
+        </p>
+
+        <div id="candleStage" class="candle-stage" role="button" tabindex="0" aria-label="मेणबत्ती विझवा">
+          <div class="candle-halo"></div>
+          <div class="candle-flame"></div>
+          <div class="candle-wick"></div>
+          <div class="candle-body"></div>
+          <div class="candle-plate"></div>
+        </div>
+
+        <button id="btnBlowCandle" type="button" class="nav-btn nav-btn-next text-xs px-5 py-2.5 mt-4">
+          फुंकर मारून राग विझव 🕯️
+        </button>
+
+        <div id="candleMsg" class="hidden mt-4 p-3.5 rounded-2xl bg-amber-300/15 border border-amber-200/45">
+          <p class="font-poetic text-lg text-amber-200">सगळा राग विझला... ✨❤️</p>
+          <p class="text-xs sm:text-sm text-pink-50/95 mt-1 leading-relaxed">
+            आता आपल्या नात्यात फक्त प्रेम, शांतता, विश्वास आणि तुझं गोड हसूच राहील, अनिषू!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 17: GRAND 3D FINALE -->
+    <section class="app-page page-next" data-page="17">
+      <div id="finaleBox" class="glass-panel tilt-card px-6 py-8 text-center relative overflow-hidden min-h-[390px] flex flex-col items-center justify-center">
+        <div id="finaleAsk" class="w-full flex flex-col items-center">
+          <div class="text-5xl mb-3 animate-bounce">🥺❤️</div>
+          <h2 class="font-poetic text-2xl sm:text-3xl font-bold text-pink-50 leading-snug mb-3">
+            माफ केलंस का, अनिषू? ❤️
+          </h2>
+          <p class="text-sm text-pink-100/90 leading-relaxed mb-4">
+            माझ्यासाठी तुझ्यापेक्षा जास्त काहीच महत्त्वाचं नाही. एकदा मनापासून हसून टाक ना आणि या वेड्या आशुला माफ कर...
+          </p>
+          <p id="pleaText" class="text-xs text-amber-200 mb-5 min-h-[18px]">
+            एकदा हो म्हणून टाक ना प्लीज... ✨
+          </p>
+
+          <div class="flex flex-col items-center gap-3 w-full">
+            <button id="btnForgive" type="button" class="btn-forgive rounded-2xl px-8 py-3.5 font-semibold text-base">
+              हो, माफ केलं ❤️
+            </button>
+            <button id="btnAngry" type="button" class="nav-btn text-xs px-5 py-2.5">
+              अजून राग आहे 😤
+            </button>
+          </div>
+        </div>
+
+        <div id="finaleSuccess" class="hidden w-full flex-col items-center">
+          <div class="text-5xl mb-3">💖🎆🌹</div>
+          <h2 class="font-poetic text-2xl sm:text-3xl font-bold text-amber-200 mb-3">
+            थँक्यू अनिषू! ❤️
+          </h2>
+          <p class="text-base leading-relaxed text-pink-50/95 mb-4">
+            तुझं हसूच माझं जग आहे ❤️ आता मी तुला कधीच दुखावणार नाही. नेहमी अशीच माझ्यासोबत आणि आनंदी राहा!
+          </p>
+          <p class="font-poetic text-base text-pink-200 font-semibold mb-5">
+            नेहमीच तुझा — Made by Ashu ✨
+          </p>
+          <button id="btnRestart" type="button" class="nav-btn nav-btn-next text-xs px-5 py-2.5">
+            पुन्हा सुरुवातीपासून बघ ↻
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= BOTTOM NAVIGATION BAR ================= -->
+  <nav id="bottomNav" class="hidden-nav" aria-label="Page Navigation">
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill" style="width: 5.88%;"></div>
+      <span id="progressHeart" class="progress-heart" style="left: 5.88%;">❤️</span>
+    </div>
+
+    <div class="w-full max-w-[440px] flex items-center justify-between">
+      <button id="btnPrevPage" type="button" class="nav-btn">← मागचं</button>
+      <span id="pageIndicator" class="font-en text-xs font-semibold text-pink-100/95 tracking-wider">1 / 17</span>
+      <button id="btnNextPage" type="button" class="nav-btn nav-btn-next">पुढचं →</button>
+    </div>
+  </nav>
+
+  <!-- Fullscreen Uncropped Photo Lightbox -->
+  <div id="photoLightbox" class="photo-lightbox" role="dialog" aria-modal="true" aria-label="मोठा फोटो">
+    <button id="closeLightbox" type="button" class="nav-btn text-xs px-4 py-1.5 mb-3">✕ बंद कर</button>
+    <div class="lightbox-frame">
+      <img id="lightboxImg" src="" alt="आठवण" />
+    </div>
+    <p id="lightboxCap" class="font-poetic text-lg text-amber-200 mt-3 text-center"></p>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================================
+         CONFIGURATION — Background Song, 6 Photos & 10 Scratch-to-Reveal Videos
+         ========================================================================= */
+      const SITE_CONFIG = {
+        backgroundMusicUrl: "https://www.image2url.com/r2/default/audio/1796366650997-f6d10cc9-74d5-4bd9-9d71-39f1d10cec85.mp3",
+
+        photos: [
+          { id: "ooJzU9R", caption: "तुझं हे गोड हसू ❤️" },
+          { id: "ooJzO6g", caption: "माझी सर्वात आवडती आठवण ✨" },
+          { id: "ooJzNMF", caption: "तू आहेस तर सगळं सुंदर आहे 🌹" },
+          { id: "ooJzkFa", caption: "माझ्या मनाच्या सर्वात जवळची 💖" },
+          { id: "ooJzrwN", caption: "अशीच नेहमी हसत राहा अनिषू 🥰" },
+          { id: "ooJzgup", caption: "कायम सोबत राहण्याचं वचन ♾️❤️" }
+        ],
+
+        videos: [
+          {
+            id: 1,
+            tag: "खास आठवण १ / १०",
+            url: "https://videotourl.com/videos/1796363332151-4b633d68-da53-48ac-9342-67a5cba14ff3.mp4",
+            quote: "चूक माझीच होती अनिषू, मी नाही म्हणणार नाही… तुझ्या रागापुढे मी कधीच जिद्द धरणार नाही. तूच जर रुसून बसलीस, तर माझ्या हसण्याला काहीच अर्थ उरणार नाही ❤️"
+          },
+          {
+            id: 2,
+            tag: "खास आठवण २ / १०",
+            url: "https://videotourl.com/videos/1796363465898-1232926a-2c7e-416c-98a5-5bbf852c9293.mp4",
+            quote: "तू रागावून शांत बसलीस की अख्खा दिवस सुना-सुना वाटतो… कधीतरी ओरडून घे माझ्यावर, पण प्लीज असा अबोला धरून मला शिक्षा देऊ नकोस 🥺✨"
+          },
+          {
+            id: 3,
+            tag: "खास आठवण ३ / १०",
+            url: "https://videotourl.com/videos/1796364309003-10266494-0bf6-45f5-8bb5-590d3875d8f7.mp4",
+            quote: "तुझ्या चेहऱ्यावरचं ते निरागस हसू बघितलं की माझं सगळं टेन्शन नाहीसं होतं… तुझ्या एका गोड स्माईलसाठी मी हजार वेळा सॉरी म्हणायला तयार आहे 🌹"
+          },
+          {
+            id: 4,
+            tag: "खास आठवण ४ / १०",
+            url: "https://videotourl.com/videos/1796364508581-c50b9aec-78a3-4d2e-825c-8dd0d13319af.mp4",
+            quote: "जगात हजारो माणसं भेटतात, पण माझ्या मनाच्या गाभाऱ्यात फक्त तुझंच नाव कोरलं आहे. कालची चूक विसरून जा ना प्लीज, कारण तुझ्याशिवाय माझं कोणतंही उद्या मला नको आहे 💖"
+          },
+          {
+            id: 5,
+            tag: "खास आठवण ५ / १०",
+            url: "https://videotourl.com/videos/1796364602563-3b745e86-3221-405e-a965-63adb0f90b16.mp4",
+            quote: "तुझ्या डोळ्यांत अश्रू आले तर ते माझं सर्वात मोठं अपयश आहे, आणि तू नेहमी हसत राहिलीस तर तेच माझं खरं यश आहे. तुझ्या मनाची काळजी घेईन, हे माझं वचन आहे 💫"
+          },
+          {
+            id: 6,
+            tag: "खास आठवण ६ / १०",
+            url: "https://videotourl.com/videos/1796364858495-5eff5cd1-134c-4e36-8b10-edd23d9859de.mp4",
+            quote: "कितीही भांडलो तरी शेवटी मला तुझ्याकडेच यायचं असतं… तुझ्याच हातात हात धरून सगळं विसरून जायचं असतं. तू माझी सर्वात आवडती व्यक्ती आहेस अनिषू ❤️"
+          },
+          {
+            id: 7,
+            tag: "खास आठवण ७ / १०",
+            url: "https://videotourl.com/videos/1796364942014-e827a207-f7a0-439a-8087-42423443c157.mp4",
+            quote: "मी परिपूर्ण नाही, माझ्याकडून चुका होतात हे मला मान्य आहे… पण तुझ्यावरचं माझं प्रेम मात्र अगदी निस्वार्थी आणि खरं आहे. एकदा जवळ घे ना प्लीज 🥺💞"
+          },
+          {
+            id: 8,
+            tag: "खास आठवण ८ / १०",
+            url: "https://videotourl.com/videos/1796365030553-2d2f7294-7b04-4be7-89ec-ade151248e22.mp4",
+            quote: "माझ्या प्रत्येक प्रार्थनेत फक्त तुझ्याच सुखाचं मागणं असतं… कालच्या एका क्षणाने आपलं प्रेम कमी होऊ देऊ नकोस, माझ्यापासून कधीच दूर जाऊ नकोस 🌙✨"
+          },
+          {
+            id: 9,
+            tag: "खास आठवण ९ / १०",
+            url: "https://videotourl.com/videos/1796365152313-225479bd-1bb1-454b-9b0a-5e239c3ddeb4.mp4",
+            quote: "तुझा रागही मला गोड वाटतो, पण तो जास्त वेळ सहन होत नाही… तुझ्याशी मनमोकळं बोलल्याशिवाय मला शांत झोपही लागत नाही अनिषू 💝"
+          },
+          {
+            id: 10,
+            tag: "खास आठवण १० / १०",
+            url: "https://videotourl.com/videos/1796365786788-ff33cdf5-1e82-4139-9bb7-963af11dc484.mp4",
+            quote: "तू माझी सर्वात सुंदर सवय आणि माझं सगळ्यात गोड स्वप्न आहेस… आता तरी राग सोड ना अनिषू आणि पुन्हा एकदा गोड हसून दाखव मला ❤️🌹"
+          }
+        ]
+      };
+
+      /* =========================================================================
+         SHARED STATE & SAFE HELPERS
+         ========================================================================= */
+      const TOTAL_PAGES = 17;
+      let currentPage = 1;
+      const scratchPainters = {};
+      const pageVideoMap = {};
+
+      /* =========================================================================
+         1. BACKGROUND MUSIC CONTROLLER (MP3 + Web Audio Chime Fallback on Error)
+         ========================================================================= */
+      const MusicCtrl = (() => {
+        const btn = document.getElementById("musicBtn");
+        const icon = document.getElementById("musicIcon");
+        const mp3Url = (SITE_CONFIG.backgroundMusicUrl || "").trim();
+
+        let audio = null;
+        let mp3Failed = !mp3Url;
+        let userWantsPlay = false;
+        let isPlaying = false;
+        let primed = false;
+
+        if (mp3Url) {
+          audio = new Audio();
+          audio.src = mp3Url;
+          audio.preload = "auto";
+          audio.loop = true;
+          audio.volume = 0.65;
+          audio.addEventListener("error", () => {
+            mp3Failed = true;
+            if (isPlaying) startChime();
+          });
+        }
+
+        // Gentle Web Audio Music-Box Fallback (only used if MP3 fails to load)
+        let actx = null;
+        let chimeTimer = null;
+        const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
+        let noteIdx = 0;
+
+        function startChime() {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            if (!actx) actx = new AudioCtx();
+            if (actx.state === "suspended") actx.resume();
+            if (chimeTimer) return;
+            const playNote = () => {
+              if (!actx) return;
+              const now = actx.currentTime;
+              const osc = actx.createOscillator();
+              const gain = actx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(melody[noteIdx % melody.length], now);
+              gain.gain.setValueAtTime(0.001, now);
+              gain.gain.exponentialRampToValueAtTime(0.055, now + 0.05);
+              gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.25);
+              osc.connect(gain);
+              gain.connect(actx.destination);
+              osc.start(now);
+              osc.stop(now + 1.3);
+              noteIdx++;
+            };
+            playNote();
+            chimeTimer = setInterval(playNote, 950);
+          } catch (_) {}
+        }
+
+        function stopChime() {
+          if (chimeTimer) {
+            clearInterval(chimeTimer);
+            chimeTimer = null;
+          }
+        }
+
+        function syncUI() {
+          if (btn) btn.classList.toggle("music-playing", isPlaying);
+          if (icon) icon.textContent = isPlaying ? "🎵" : "🔇";
+        }
+
+        // Unlocks the MP3 inside a synchronous touch/pointer gesture on iOS/Android
+        function prime() {
+          if (!audio || mp3Failed || primed) return;
+          primed = true;
+          try {
+            audio.muted = true;
+            const p = audio.play();
+            if (p && typeof p.then === "function") {
+              p.then(() => {
+                if (!userWantsPlay) {
+                  audio.pause();
+                  audio.currentTime = 0;
+                }
+                audio.muted = false;
+                audio.volume = 0.65;
+              }).catch(() => {
+                primed = false;
+                audio.muted = false;
+                audio.volume = 0.65;
+              });
+            } else {
+              audio.muted = false;
+            }
+          } catch (_) {
+            primed = false;
+          }
+        }
+
+        function play(fromUser) {
+          if (fromUser) userWantsPlay = true;
+          if (audio && !mp3Failed) {
+            try {
+              audio.muted = false;
+              audio.volume = 0.65;
+              const p = audio.play();
+              if (p && typeof p.then === "function") {
+                p.then(() => {
+                  isPlaying = true;
+                  syncUI();
+                }).catch(() => {
+                  // Retry once on the very next tap if mobile WebView suspended delayed play
+                  const retryOnce = () => {
+                    if (userWantsPlay && !isPlaying && !mp3Failed) {
+                      audio.play().then(() => {
+                        isPlaying = true;
+                        syncUI();
+                      }).catch(() => {});
+                    }
+                  };
+                  document.addEventListener("pointerdown", retryOnce, { once: true });
+                });
+              } else {
+                isPlaying = true;
+                syncUI();
+              }
+            } catch (_) {
+              mp3Failed = true;
+              startChime();
+              isPlaying = true;
+              syncUI();
+            }
+          } else {
+            startChime();
+            isPlaying = true;
+            syncUI();
+          }
+        }
+
+        function pause(fromUser) {
+          if (fromUser) userWantsPlay = false;
+          if (audio) {
+            try { audio.pause(); } catch (_) {}
+          }
+          stopChime();
+          isPlaying = false;
+          syncUI();
+        }
+
+        if (btn) {
+          btn.addEventListener("click", () => {
+            if (isPlaying) pause(true);
+            else play(true);
+          });
+        }
+
+        return {
+          prime,
+          play,
+          pause,
+          pauseForVideo: () => { if (isPlaying) pause(false); },
+          resumeAfterVideo: () => { if (userWantsPlay && !isPlaying) play(false); }
+        };
+      })();
+
+      /* =========================================================================
+         2. 60FPS ATMOSPHERE CANVAS: 96 3-LAYER HEARTS + 18 PETALS + STARDUST + FIREWORKS
+         ========================================================================= */
+      const AtmosphereFX = (() => {
+        const canvas = document.getElementById("bgCanvas");
+        const ctx = canvas ? canvas.getContext("2d") : null;
+        let W = window.innerWidth || 360;
+        let H = window.innerHeight || 640;
+        let started = false;
+
+        const hearts = [];
+        const petals = [];
+        const stars = [];
+        const shootingStars = [];
+        const bursts = [];
+
+        const palettes = [
+          { c1: "#ff9bb5", c2: "#ff1e56", glow: "rgba(255, 30, 86, 0.9)" },
+          { c1: "#ffc2d1", c2: "#e01e5a", glow: "rgba(255, 92, 138, 0.85)" },
+          { c1: "#ff70c8", c2: "#c9184a", glow: "rgba(255, 64, 160, 0.85)" },
+          { c1: "#ffe394", c2: "#ff2e63", glow: "rgba(247, 206, 118, 0.9)" },
+          { c1: "#ffb3c6", c2: "#9d0b3a", glow: "rgba(255, 77, 109, 0.85)" }
+        ];
+
+        const heartSprites = palettes.map((p) => {
+          const off = document.createElement("canvas");
+          const S = 128;
+          off.width = S;
+          off.height = S;
+          const octx = off.getContext("2d");
+          octx.translate(S / 2, S / 2);
+          octx.shadowColor = p.glow;
+          octx.shadowBlur = 22;
+
+          const g = octx.createLinearGradient(-30, -30, 30, 30);
+          g.addColorStop(0, p.c1);
+          g.addColorStop(1, p.c2);
+          octx.fillStyle = g;
+
+          const r = 28;
+          octx.beginPath();
+          octx.moveTo(0, r * 0.35);
+          octx.bezierCurveTo(-r, -r * 0.5, -r * 1.25, r * 0.85, 0, r * 1.5);
+          octx.bezierCurveTo(r * 1.25, r * 0.85, r, -r * 0.5, 0, r * 0.35);
+          octx.fill();
+
+          octx.shadowBlur = 0;
+          octx.fillStyle = "rgba(255, 255, 255, 0.48)";
+          octx.beginPath();
+          octx.ellipse(-11, -5, 7, 3.6, -0.55, 0, Math.PI * 2);
+          octx.fill();
+          return off;
+        });
+
+        function resize() {
+          if (!canvas || !ctx) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = window.innerWidth || 360;
+          H = window.innerHeight || 640;
+          canvas.width = W * dpr;
+          canvas.height = H * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function makeHeart(layer, randomY) {
+          const cfg = [
+            { min: 14, max: 26, spd: 0.32, alpha: 0.42 },
+            { min: 32, max: 58, spd: 0.62, alpha: 0.68 },
+            { min: 64, max: 105, spd: 0.95, alpha: 0.46 }
+          ][layer];
+          const size = Math.random() * (cfg.max - cfg.min) + cfg.min;
+          return {
+            layer,
+            x: Math.random() * W,
+            y: randomY ? Math.random() * H : H + size + Math.random() * 80,
+            size,
+            speedY: cfg.spd + Math.random() * 0.35,
+            swayAmp: Math.random() * 28 + 10,
+            swaySpd: Math.random() * 0.015 + 0.008,
+            phase: Math.random() * Math.PI * 2,
+            rot: (Math.random() - 0.5) * 0.6,
+            rotSpd: (Math.random() - 0.5) * 0.007,
+            alpha: cfg.alpha + Math.random() * 0.2,
+            sprite: heartSprites[Math.floor(Math.random() * heartSprites.length)]
+          };
+        }
+
+        function makePetal(randomY) {
+          return {
+            x: Math.random() * W,
+            y: randomY ? Math.random() * H : -20,
+            rx: Math.random() * 6 + 5,
+            ry: Math.random() * 3.5 + 2.5,
+            vx: (Math.random() - 0.35) * 0.7,
+            vy: Math.random() * 0.8 + 0.45,
+            rot: Math.random() * Math.PI * 2,
+            rotSpd: (Math.random() - 0.5) * 0.03,
+            alpha: Math.random() * 0.45 + 0.35
+          };
+        }
+
+        function burst(cx, cy, count, golden) {
+          const n = count || 20;
+          for (let i = 0; i < n; i++) {
+            const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.35;
+            const spd = Math.random() * 5.8 + 1.8;
+            bursts.push({
+              x: cx,
+              y: cy,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 1.2,
+              size: Math.random() * 18 + 10,
+              life: 1,
+              decay: Math.random() * 0.018 + 0.014,
+              isSpark: Boolean(golden) || i % 3 === 0,
+              color: i % 2 === 0 ? "#f7ce76" : "#ff85a2",
+              sprite: heartSprites[i % heartSprites.length]
+            });
+          }
+        }
+
+        function celebrate() {
+          for (let k = 0; k < 5; k++) {
+            setTimeout(() => {
+              burst(W * (0.18 + Math.random() * 0.64), H * (0.2 + Math.random() * 0.38), 32, k % 2 === 1);
+            }, k * 240);
+          }
+        }
+
+        function animate() {
+          if (!ctx) return;
+          ctx.clearRect(0, 0, W, H);
+          const t = Date.now() * 0.05;
+
+          // 1. Twinkling Stardust
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            const a = 0.25 + 0.55 * Math.abs(Math.sin(t * 0.04 + s.p));
+            ctx.fillStyle = `rgba(255, 232, 240, ${a})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 2. Shooting Stars
+          if (Math.random() < 0.008 && shootingStars.length < 2) {
+            shootingStars.push({
+              x: Math.random() * W * 0.8 + W * 0.1,
+              y: Math.random() * H * 0.35,
+              vx: (Math.random() > 0.5 ? 1 : -1) * (6 + Math.random() * 4),
+              vy: 3 + Math.random() * 2,
+              life: 1
+            });
+          }
+          for (let i = shootingStars.length - 1; i >= 0; i--) {
+            const ss = shootingStars[i];
+            ss.x += ss.vx;
+            ss.y += ss.vy;
+            ss.life -= 0.022;
+            if (ss.life <= 0) {
+              shootingStars.splice(i, 1);
+              continue;
+            }
+            const grad = ctx.createLinearGradient(ss.x, ss.y, ss.x - ss.vx * 8, ss.y - ss.vy * 8);
+            grad.addColorStop(0, `rgba(255, 235, 190, ${ss.life})`);
+            grad.addColorStop(1, "rgba(255, 46, 99, 0)");
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(ss.x, ss.y);
+            ctx.lineTo(ss.x - ss.vx * 8, ss.y - ss.vy * 8);
+            ctx.stroke();
+          }
+
+          // 3. 96 3-Layer Glowing Hearts
+          for (let i = 0; i < hearts.length; i++) {
+            const h = hearts[i];
+            h.y -= h.speedY;
+            h.rot += h.rotSpd;
+            const drawX = h.x + Math.sin(t * h.swaySpd + h.phase) * h.swayAmp;
+            const pulse = 1 + Math.sin(t * 0.03 + h.phase) * 0.08;
+            const sz = h.size * pulse;
+
+            if (h.y < -h.size - 25) hearts[i] = makeHeart(h.layer, false);
+
+            ctx.save();
+            ctx.translate(drawX, h.y);
+            ctx.rotate(h.rot);
+            ctx.globalAlpha = h.alpha;
+            ctx.drawImage(h.sprite, -sz / 2, -sz / 2, sz, sz);
+            ctx.restore();
+          }
+
+          // 4. 18 Floating Rose Petals
+          for (let i = 0; i < petals.length; i++) {
+            const p = petals[i];
+            p.x += p.vx + Math.sin(t * 0.02 + i) * 0.35;
+            p.y += p.vy;
+            p.rot += p.rotSpd;
+            if (p.y > H + 20) petals[i] = makePetal(false);
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = "#ff4d79";
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // 5. Bursts & Fireworks
+          for (let i = bursts.length - 1; i >= 0; i--) {
+            const b = bursts[i];
+            b.x += b.vx;
+            b.y += b.vy;
+            b.vy += 0.09;
+            b.life -= b.decay;
+            if (b.life <= 0) {
+              bursts.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = b.life;
+            if (b.isSpark) {
+              ctx.fillStyle = b.color;
+              ctx.beginPath();
+              ctx.arc(b.x, b.y, b.size * 0.22, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.drawImage(b.sprite, b.x - b.size / 2, b.y - b.size / 2, b.size, b.size);
+            }
+            ctx.restore();
+          }
+
+          requestAnimationFrame(animate);
+        }
+
+        function init() {
+          if (started || !canvas || !ctx) return;
+          started = true;
+          resize();
+          window.addEventListener("resize", resize);
+
+          // 96 Total Glowing Hearts across 3 Depth Layers (40 + 38 + 18)
+          for (let i = 0; i < 40; i++) hearts.push(makeHeart(0, true));
+          for (let i = 0; i < 38; i++) hearts.push(makeHeart(1, true));
+          for (let i = 0; i < 18; i++) hearts.push(makeHeart(2, true));
+
+          for (let i = 0; i < 18; i++) petals.push(makePetal(true));
+          for (let i = 0; i < 45; i++) {
+            stars.push({
+              x: Math.random() * W,
+              y: Math.random() * H,
+              r: Math.random() * 1.5 + 0.5,
+              p: Math.random() * Math.PI * 2
+            });
+          }
+
+          document.addEventListener("pointerdown", (e) => {
+            if (e.target.closest("button, canvas.scratch-canvas, video, #envelopeShell, .photo-wall-stage, .photo-lightbox")) return;
+            burst(e.clientX, e.clientY, 12, false);
+          });
+
+          animate();
+        }
+
+        return { init, burst, celebrate };
+      })();
+
+      /* =========================================================================
+         3. PAGE 1: REAL 3D ROTATING PARTICLE HEART PROJECTION CANVAS
+         ========================================================================= */
+      function init3DParticleHeart() {
+        const c = document.getElementById("heart3dCanvas");
+        if (!c) return;
+        const ctx = c.getContext("2d");
+        if (!ctx) return;
+
+        const pts = [];
+        for (let i = 0; i < 160; i++) {
+          const u = (Math.PI * 2 * i) / 160;
+          const x = 16 * Math.pow(Math.sin(u), 3);
+          const y = -(13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u));
+          for (let layer = -1; layer <= 1; layer++) {
+            pts.push({
+              x: x * (1 - Math.abs(layer) * 0.14),
+              y: y * (1 - Math.abs(layer) * 0.14),
+              z: layer * 4.5 + (Math.random() - 0.5) * 2
+            });
+          }
+        }
+
+        let angle = 0;
+        function draw3DHeart() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          angle += 0.022;
+          const cosA = Math.cos(angle);
+          const sinA = Math.sin(angle);
+          const pulse = 1 + Math.sin(angle * 2.5) * 0.06;
+
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            const rx = p.x * cosA - p.z * sinA;
+            const rz = p.x * sinA + p.z * cosA;
+            const scale = (180 / (220 + rz * 4)) * 5.2 * pulse;
+            const sx = c.width / 2 + rx * scale;
+            const sy = c.height / 2 + p.y * scale;
+            const alpha = Math.max(0.25, Math.min(1, (rz + 18) / 34));
+            ctx.fillStyle = i % 5 === 0 ? `rgba(247, 206, 118, ${alpha})` : `rgba(255, 68, 120, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 2.2 * (scale / 4.5), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(draw3DHeart);
+        }
+        draw3DHeart();
+      }
+
+      /* =========================================================================
+         4. PAGES 5 TO 14: INJECT 10 LAZY-LOADED SCRATCH-TO-REVEAL VIDEO PAGES
+         ========================================================================= */
+      function initVideoScratchPages() {
+        const stage = document.getElementById("pageStage");
+        const page15 = stage ? stage.querySelector('[data-page="15"]') : null;
+        if (!stage || !page15) return;
+
+        SITE_CONFIG.videos.forEach((vid, idx) => {
+          const pageNum = idx + 5;
+          const sec = document.createElement("section");
+          sec.className = "app-page page-next";
+          sec.dataset.page = String(pageNum);
+
+          const safeUrl = (vid.url || "").trim();
+          sec.innerHTML = `
+            <div class="glass-panel tilt-card px-4 py-4 sm:px-5 sm:py-5 flex flex-col items-center gap-2.5 max-h-[calc(100dvh-158px)]">
+              <div class="w-full flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-pink-500/25 border border-pink-300/40 text-amber-200">
+                  ${vid.tag}
+                </span>
+                <span class="scratch-status text-[11px] text-pink-200/85">बोटाने स्क्रॅच कर ✨</span>
+              </div>
+
+              <div class="w-full inner-scroll max-h-[16dvh] px-1 text-center">
+                <p class="font-poetic text-[14.5px] sm:text-[15.5px] leading-relaxed text-pink-50/95">
+                  ❝ ${vid.quote} ❞
+                </p>
+              </div>
+
+              <div class="scratch-frame">
+                <video class="w-full h-full object-contain bg-black" controls playsinline webkit-playsinline preload="none" data-src="${safeUrl}"></video>
+                <button type="button" class="unmute-pill hidden absolute top-2.5 right-2.5 z-20 px-3 py-1 rounded-full bg-black/75 border border-pink-300/60 text-pink-100 text-[11px] font-semibold shadow-lg cursor-pointer">
+                  🔊 आवाज सुरू कर
+                </button>
+                <canvas class="scratch-canvas"></canvas>
+              </div>
+
+              <button type="button" class="reveal-helper text-[11px] text-amber-200/90 underline underline-offset-4 hover:text-pink-100 transition cursor-pointer">
+                संपूर्ण उघड ✨
+              </button>
+            </div>
+          `;
+
+          stage.insertBefore(sec, page15);
+
+          const videoEl = sec.querySelector("video");
+          const unmutePill = sec.querySelector(".unmute-pill");
+          const canvas = sec.querySelector(".scratch-canvas");
+          const statusEl = sec.querySelector(".scratch-status");
+          const helperBtn = sec.querySelector(".reveal-helper");
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+          function ensureVideoLoaded() {
+            if (videoEl && !videoEl.getAttribute("src") && videoEl.dataset.src) {
+              videoEl.setAttribute("src", videoEl.dataset.src);
+              videoEl.preload = "auto";
+              videoEl.load();
+            }
+          }
+
+          pageVideoMap[pageNum] = { videoEl, ensureVideoLoaded };
+
+          if (videoEl) {
+            videoEl.addEventListener("play", () => MusicCtrl.pauseForVideo());
+            videoEl.addEventListener("playing", () => MusicCtrl.pauseForVideo());
+            videoEl.addEventListener("pause", () => {
+              if (currentPage === pageNum) MusicCtrl.resumeAfterVideo();
+            });
+            videoEl.addEventListener("ended", () => {
+              if (currentPage === pageNum) MusicCtrl.resumeAfterVideo();
+            });
+          }
+
+          if (unmutePill && videoEl) {
+            unmutePill.addEventListener("click", () => {
+              videoEl.muted = false;
+              MusicCtrl.pauseForVideo();
+              videoEl.play().catch(() => {});
+              unmutePill.classList.add("hidden");
+            });
+          }
+
+          function autoPlayVideo() {
+            if (!videoEl) return;
+            ensureVideoLoaded();
+            MusicCtrl.pauseForVideo();
+            videoEl.muted = false;
+            const playPromise = videoEl.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+              playPromise.catch(() => {
+                // Fallback if mobile browser blocks unmuted autoplay
+                videoEl.muted = true;
+                videoEl.play().then(() => {
+                  if (unmutePill) unmutePill.classList.remove("hidden");
+                }).catch(() => {});
+              });
+            }
+          }
+
+          let drawing = false;
+          let revealed = false;
+          let painted = false;
+          let moves = 0;
+
+          function paintFoil() {
+            if (painted || revealed || !ctx) return;
+            const r = canvas.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            canvas.width = Math.round(r.width);
+            canvas.height = Math.round(r.height);
+            painted = true;
+
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, "#9e3d5c");
+            grad.addColorStop(0.35, "#f3c6a5");
+            grad.addColorStop(0.65, "#d87093");
+            grad.addColorStop(1, "#6b1839");
+            ctx.globalCompositeOperation = "source-over";
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "rgba(255,255,255,0.3)";
+            for (let i = 0; i < 80; i++) {
+              ctx.beginPath();
+              ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, Math.random() * 1.8 + 0.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            ctx.fillStyle = "rgba(38, 5, 18, 0.92)";
+            ctx.font = "600 16px 'Noto Sans Devanagari', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("✨ इथे बोटाने स्क्रॅच कर ❤️", canvas.width / 2, canvas.height / 2 - 10);
+            ctx.font = "400 12px 'Noto Sans Devanagari', sans-serif";
+            ctx.fillText("तुझ्यासाठी एक खास सरप्राईज लपलंय...", canvas.width / 2, canvas.height / 2 + 16);
+          }
+
+          scratchPainters[pageNum] = paintFoil;
+
+          function revealCard() {
+            if (revealed) return;
+            revealed = true;
+            canvas.classList.add("revealed");
+            statusEl.textContent = "उघडलं ❤️✨";
+            helperBtn.classList.add("hidden");
+            const r = canvas.getBoundingClientRect();
+            AtmosphereFX.burst(r.left + r.width / 2, r.top + r.height / 2, 28, true);
+            autoPlayVideo();
+          }
+
+          helperBtn.addEventListener("click", revealCard);
+
+          function getXY(e) {
+            const r = canvas.getBoundingClientRect();
+            const cx = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+            const cy = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+            return { x: cx - r.left, y: cy - r.top, cx, cy };
+          }
+
+          function eraseAt(p) {
+            if (!ctx || !painted) return;
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 24, 0, Math.PI * 2);
+            ctx.fill();
+            if (moves % 5 === 0) AtmosphereFX.burst(p.cx, p.cy, 3, true);
+          }
+
+          function checkScratched() {
+            if (revealed || !canvas.width || !ctx) return;
+            try {
+              const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+              let cleared = 0;
+              const step = 16;
+              const total = Math.floor(data.length / (4 * step));
+              for (let i = 3; i < data.length; i += 4 * step) {
+                if (data[i] === 0) cleared++;
+              }
+              if (total > 0 && cleared / total >= 0.4) {
+                revealCard();
+              }
+            } catch (_) {}
+          }
+
+          canvas.addEventListener("pointerdown", (e) => {
+            if (revealed) return;
+            drawing = true;
+            ensureVideoLoaded();
+            try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+            eraseAt(getXY(e));
+          });
+
+          canvas.addEventListener("pointermove", (e) => {
+            if (!drawing || revealed) return;
+            moves++;
+            eraseAt(getXY(e));
+            if (moves % 6 === 0) checkScratched();
+          });
+
+          const endScratch = () => {
+            if (!drawing) return;
+            drawing = false;
+            checkScratched();
+            if (revealed && videoEl && videoEl.paused) autoPlayVideo();
+          };
+          canvas.addEventListener("pointerup", endScratch);
+          canvas.addEventListener("pointercancel", endScratch);
+        });
+      }
+
+      /* =========================================================================
+         5. 17-PAGE 3D ROUTER + SWIPE NAVIGATION + MOUSE-ONLY TILT
+         ========================================================================= */
+      let allPages = [];
+      let bottomNav, btnPrevPage, btnNextPage, pageIndicator, progressFill, progressHeart;
+
+      function stopAllVideos() {
+        let wasPlaying = false;
+        document.querySelectorAll("video").forEach((v) => {
+          if (!v.paused) {
+            v.pause();
+            wasPlaying = true;
+          }
+        });
+        if (wasPlaying) MusicCtrl.resumeAfterVideo();
+      }
+
+      function goToPage(target) {
+        if (target < 1 || target > TOTAL_PAGES) return;
+        stopAllVideos();
+        currentPage = target;
+
+        allPages.forEach((sec) => {
+          const p = Number(sec.dataset.page);
+          sec.classList.remove("active", "page-prev", "page-next");
+          if (p === currentPage) sec.classList.add("active");
+          else if (p < currentPage) sec.classList.add("page-prev");
+          else sec.classList.add("page-next");
+        });
+
+        // Paint scratch foil once the target page is visible
+        if (scratchPainters[currentPage]) {
+          setTimeout(() => {
+            try { scratchPainters[currentPage](); } catch (_) {}
+          }, 95);
+        }
+
+        // Lazy-load video source ONLY when entering its page
+        if (pageVideoMap[currentPage]) {
+          pageVideoMap[currentPage].ensureVideoLoaded();
+        }
+
+        if (bottomNav) bottomNav.classList.toggle("hidden-nav", currentPage === 1);
+        const pct = (currentPage / TOTAL_PAGES) * 100;
+        if (pageIndicator) pageIndicator.textContent = `${currentPage} / ${TOTAL_PAGES}`;
+        if (progressFill) progressFill.style.width = `${pct}%`;
+        if (progressHeart) progressHeart.style.left = `${pct}%`;
+        if (btnPrevPage) btnPrevPage.disabled = currentPage <= 2;
+        if (btnNextPage) btnNextPage.disabled = currentPage >= TOTAL_PAGES;
+      }
+
+      function initRouterAndGestures() {
+        allPages = Array.from(document.querySelectorAll(".app-page"));
+        bottomNav = document.getElementById("bottomNav");
+        btnPrevPage = document.getElementById("btnPrevPage");
+        btnNextPage = document.getElementById("btnNextPage");
+        pageIndicator = document.getElementById("pageIndicator");
+        progressFill = document.getElementById("progressFill");
+        progressHeart = document.getElementById("progressHeart");
+
+        if (btnPrevPage) btnPrevPage.addEventListener("click", () => goToPage(currentPage - 1));
+        if (btnNextPage) btnNextPage.addEventListener("click", () => goToPage(currentPage + 1));
+
+        // Global touch swipe (strictly excludes scratch canvas, coverflow, photo wall, video, lightbox & closed envelope)
+        let swipeStartX = 0;
+        let swipeStartY = 0;
+        let swipeAllowed = false;
+
+        document.addEventListener("touchstart", (e) => {
+          if (currentPage === 1) {
+            swipeAllowed = false;
+            return;
+          }
+          const env = document.getElementById("envelopeShell");
+          const onClosedEnvelope = env && !env.classList.contains("opened") && e.target.closest("#envelopeShell");
+          if (onClosedEnvelope || e.target.closest(".scratch-canvas, .coverflow-stage, .photo-wall-stage, .photo-lightbox, video")) {
+            swipeAllowed = false;
+            return;
+          }
+          swipeAllowed = true;
+          swipeStartX = e.touches[0].clientX;
+          swipeStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        document.addEventListener("touchend", (e) => {
+          if (!swipeAllowed) return;
+          const dx = e.changedTouches[0].clientX - swipeStartX;
+          const dy = e.changedTouches[0].clientY - swipeStartY;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0 && currentPage < TOTAL_PAGES) goToPage(currentPage + 1);
+            else if (dx > 0 && currentPage > 2) goToPage(currentPage - 1);
+          }
+        }, { passive: true });
+
+        // Subtle 3D parallax tilt restricted strictly to desktop mouse pointers
+        document.addEventListener("pointermove", (e) => {
+          if (e.pointerType !== "mouse") return;
+          const card = document.querySelector(".app-page.active .tilt-card");
+          if (!card) return;
+          const nx = (e.clientX / window.innerWidth - 0.5) * 8;
+          const ny = (e.clientY / window.innerHeight - 0.5) * -8;
+          card.style.transform = `rotateX(${ny}deg) rotateY(${nx}deg)`;
+        });
+      }
+
+      /* =========================================================================
+         6. PAGE 1: BULLETPROOF FINGERPRINT SCANNER (1.2s Hold + Single-Tap Fallback)
+         ========================================================================= */
+      function initFingerprintUnlock() {
+        const fpBtn = document.getElementById("fpBtn");
+        const fpRing = document.getElementById("fpRing");
+        const fpHint = document.getElementById("fpHint");
+        const fpFallback = document.getElementById("fpFallbackLink");
+        if (!fpBtn || !fpRing || !fpHint) return;
+
+        const HOLD_MS = 1200;
+        const CIRC = 352;
+        let startTs = null;
+        let rafId = null;
+        let activePointerId = null;
+        let done = false;
+
+        function completeUnlock() {
+          if (done) return;
+          done = true;
+          if (rafId) cancelAnimationFrame(rafId);
+          fpBtn.classList.remove("holding");
+          fpRing.style.strokeDashoffset = 0;
+          fpHint.textContent = "अनलॉक झालं! ❤️✨";
+          if (navigator.vibrate) {
+            try { navigator.vibrate([30, 40, 70]); } catch (_) {}
+          }
+          AtmosphereFX.burst(window.innerWidth / 2, window.innerHeight / 2, 60, false);
+          MusicCtrl.play(true);
+          setTimeout(() => goToPage(2), 400);
+        }
+
+        function cancelScan(e) {
+          if (done) return;
+          if (e && activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+          const shortTap = startTs !== null && (performance.now() - startTs < 350);
+          activePointerId = null;
+          startTs = null;
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          fpBtn.classList.remove("holding");
+          fpRing.style.strokeDashoffset = CIRC;
+          fpHint.textContent = shortTap
+            ? "बोट सोडू नकोस, थोडा वेळ दाबून धर अनिषू 🥺"
+            : "१.२ सेकंद बोट दाबून धर ✨";
+        }
+
+        function tick(ts) {
+          if (done || startTs === null) return;
+          const p = Math.min((ts - startTs) / HOLD_MS, 1);
+          fpRing.style.strokeDashoffset = CIRC * (1 - p);
+          if (p >= 1) {
+            completeUnlock();
+            return;
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+
+        fpBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+
+        fpBtn.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          if (done) return;
+          activePointerId = e.pointerId;
+          try { fpBtn.setPointerCapture(e.pointerId); } catch (_) {}
+          MusicCtrl.prime();
+          fpBtn.classList.add("holding");
+          fpHint.textContent = "अनलॉक होतंय... 💖";
+          startTs = performance.now();
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(tick);
+        });
+
+        fpBtn.addEventListener("pointerup", cancelScan);
+        fpBtn.addEventListener("pointercancel", cancelScan);
+
+        // Guaranteed single-tap fallback link
+        if (fpFallback) {
+          fpFallback.addEventListener("click", (e) => {
+            e.preventDefault();
+            MusicCtrl.prime();
+            completeUnlock();
+          });
+        }
+      }
+
+      /* =========================================================================
+         7. PAGE 2: 3D WAX-SEAL ENVELOPE (GUARANTEED SINGLE-TAP OPEN, NEVER CLOSES)
+         ========================================================================= */
+      function initEnvelope() {
+        const env = document.getElementById("envelopeShell");
+        const seal = document.getElementById("waxSeal");
+        const openBtn = document.getElementById("btnOpenEnvelope");
+        if (!env) return;
+
+        let opened = false;
+        let downX = 0;
+        let downY = 0;
+
+        function openOnce() {
+          if (opened) return;
+          opened = true;
+          env.classList.add("opened");
+          AtmosphereFX.burst(window.innerWidth / 2, window.innerHeight * 0.42, 24, true);
+        }
+
+        if (openBtn) {
+          openBtn.addEventListener("pointerdown", (e) => {
+            e.stopPropagation();
+            openOnce();
+          });
+          openBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openOnce();
+          });
+        }
+
+        if (seal) {
+          seal.addEventListener("pointerdown", (e) => {
+            e.stopPropagation();
+            openOnce();
+          });
+        }
+
+        env.addEventListener("pointerdown", (e) => {
+          if (opened) return;
+          downX = e.clientX;
+          downY = e.clientY;
+        });
+
+        env.addEventListener("pointerup", (e) => {
+          if (opened) return;
+          if (Math.hypot(e.clientX - downX, e.clientY - downY) < 35) {
+            openOnce();
+          }
+        });
+
+        env.addEventListener("click", () => {
+          if (!opened) openOnce();
+        });
+
+        env.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openOnce();
+          }
+        });
+      }
+
+      /* =========================================================================
+         8. PAGE 3: TRUE 3D COVERFLOW QUOTE CAROUSEL (6 LONG MARATHI QUOTES)
+         ========================================================================= */
+      function initQuoteCoverflow() {
+        const stage = document.getElementById("coverflowStage");
+        const counter = document.getElementById("cfCounter");
+        const btnPrev = document.getElementById("cfPrev");
+        const btnNext = document.getElementById("cfNext");
+        if (!stage || !counter) return;
+
+        const quotes = [
+          "माझ्या आयुष्यातली सर्वात सुंदर गोष्ट म्हणजे तू अनिषू. तू जेव्हा हसून बोलतेस, तेव्हा माझा अख्खा दिवस उजळून निघतो. कालच्या एका चुकीमुळे तुझं हसू हरवलं, याचं मला खूप वाईट वाटतंय ❤️",
+          "तू रागावून शांत बसलीस की सगळं जग रिकामं वाटतं. माझ्यासाठी माझ्या इगोपेक्षा तुझं मन हजार पटीने जास्त महत्त्वाचं आहे. प्लीज असा अबोला धरू नकोस 🥺✨",
+          "चूक माझ्याकडून झाली, पण शिक्षा माझ्या मनाला मिळतेय. तुझ्या डोळ्यांत कधीच पाणी येऊ देणार नाही, हे मी स्वतःला आणि तुला मनापासून वचन देतो 🌹",
+          "तुझा हात हातात असेल तर मला जगातली कोणतीच भीती वाटत नाही. तुझ्याशिवाय माझं कोणतंही स्वप्न पूर्ण होऊ शकत नाही अनिषू 💖",
+          "कितीही भांडलो तरी शेवटी माझं मन फक्त तुझ्याकडेच धावत येतं. तुझ्या एका गोड स्माईलवर माझं अख्खं आयुष्य ओवाळून टाकायला तयार आहे 💫",
+          "माझ्या प्रत्येक श्वासात आणि प्रार्थनेत फक्त तुझंच नाव आहे. कालची चूक विसरून एकदा या वेड्या आशुला मनापासून माफ कर ना ❤️🌙"
+        ];
+
+        let active = 0;
+
+        const cards = quotes.map((q, i) => {
+          const el = document.createElement("div");
+          el.className = "cf-card";
+          el.innerHTML = `
+            <span class="text-2xl text-amber-300/85 font-poetic mb-1">❝</span>
+            <p class="font-poetic text-[15px] leading-relaxed text-pink-50/95">${q}</p>
+          `;
+          el.addEventListener("click", () => {
+            active = i;
+            update();
+          });
+          stage.appendChild(el);
+          return el;
+        });
+
+        function update() {
+          cards.forEach((el, i) => {
+            const offset = i - active;
+            const abs = Math.abs(offset);
+            el.classList.toggle("cf-active", offset === 0);
+            if (abs > 2) {
+              el.style.opacity = "0";
+              el.style.pointerEvents = "none";
+              el.style.transform = `translate3d(${offset * 120}px, 0, -320px) rotateY(${offset > 0 ? -45 : 45}deg) scale(0.7)`;
+            } else {
+              el.style.opacity = offset === 0 ? "1" : abs === 1 ? "0.62" : "0.28";
+              el.style.pointerEvents = "auto";
+              el.style.zIndex = String(10 - abs);
+              el.style.transform = `translate3d(${offset * 68}px, 0, ${-abs * 110}px) rotateY(${offset * -28}deg) scale(${1 - abs * 0.12})`;
+            }
+          });
+          counter.textContent = `${active + 1} / ${quotes.length}`;
+        }
+
+        if (btnPrev) {
+          btnPrev.addEventListener("click", () => {
+            active = (active - 1 + quotes.length) % quotes.length;
+            update();
+          });
+        }
+        if (btnNext) {
+          btnNext.addEventListener("click", () => {
+            active = (active + 1) % quotes.length;
+            update();
+          });
+        }
+
+        let cfX = 0;
+        stage.addEventListener("touchstart", (e) => {
+          cfX = e.touches[0].clientX;
+        }, { passive: true });
+        stage.addEventListener("touchend", (e) => {
+          const dx = e.changedTouches[0].clientX - cfX;
+          if (Math.abs(dx) > 35) {
+            active = dx < 0 ? (active + 1) % quotes.length : (active - 1 + quotes.length) % quotes.length;
+            update();
+          }
+        }, { passive: true });
+
+        update();
+      }
+
+      /* =========================================================================
+         9. PAGE 4: 3D PHOTO WALL (6 UNCROPPED POLAROID PHOTOS + LIGHTBOX)
+         ========================================================================= */
+      function initPhotoWall() {
+        const stage = document.getElementById("photoWallStage");
+        const ring = document.getElementById("photoRing");
+        const btnPrev = document.getElementById("pwPrev");
+        const btnNext = document.getElementById("pwNext");
+        const btnToggle = document.getElementById("pwToggle");
+        const lightbox = document.getElementById("photoLightbox");
+        const lbImg = document.getElementById("lightboxImg");
+        const lbCap = document.getElementById("lightboxCap");
+        const closeLb = document.getElementById("closeLightbox");
+        if (!stage || !ring) return;
+
+        function buildFallbacks(id) {
+          return [
+            `https://iili.io/${id}.jpg`,
+            `https://iili.io/${id}.png`,
+            `https://iili.io/${id}.jpeg`,
+            `https://iili.io/${id}.webp`,
+            `https://iili.io/${id}.md.jpg`,
+            `https://placehold.co/400x520/2d0719/ffd6e0?text=Anishu+%E2%9D%A4`
+          ];
+        }
+
+        const photos = SITE_CONFIG.photos;
+        const count = photos.length;
+        const stepDeg = 360 / count;
+        const radius = 175;
+        let rotY = 0;
+        let autoSpin = true;
+        let dragging = false;
+        let lastX = 0;
+        let dragDist = 0;
+
+        photos.forEach((p, idx) => {
+          const card = document.createElement("div");
+          card.className = "polaroid-card";
+          card.style.transform = `rotateY(${idx * stepDeg}deg) translateZ(${radius}px)`;
+
+          const candidates = buildFallbacks(p.id);
+          let cIdx = 0;
+          const img = document.createElement("img");
+          img.alt = p.caption;
+          img.loading = "eager";
+          img.src = candidates[0];
+          img.onerror = () => {
+            cIdx++;
+            if (cIdx < candidates.length) {
+              img.src = candidates[cIdx];
+            }
+          };
+
+          const wrap = document.createElement("div");
+          wrap.className = "polaroid-img-wrap";
+          wrap.appendChild(img);
+
+          const cap = document.createElement("div");
+          cap.className = "polaroid-cap";
+          cap.textContent = p.caption;
+
+          card.appendChild(wrap);
+          card.appendChild(cap);
+
+          card.addEventListener("click", () => {
+            if (dragDist > 12 || !lightbox || !lbImg || !lbCap) return;
+            lbImg.src = img.currentSrc || img.src;
+            lbCap.textContent = p.caption;
+            lightbox.classList.add("open");
+          });
+
+          ring.appendChild(card);
+        });
+
+        if (closeLb && lightbox) {
+          closeLb.addEventListener("click", () => lightbox.classList.remove("open"));
+          lightbox.addEventListener("click", (e) => {
+            if (e.target === lightbox) lightbox.classList.remove("open");
+          });
+        }
+
+        function onDown(x) {
+          dragging = true;
+          lastX = x;
+          dragDist = 0;
+        }
+        function onMove(x) {
+          if (!dragging) return;
+          const dx = x - lastX;
+          lastX = x;
+          dragDist += Math.abs(dx);
+          rotY += dx * 0.45;
+        }
+        function onUp() {
+          dragging = false;
+        }
+
+        stage.addEventListener("mousedown", (e) => onDown(e.clientX));
+        window.addEventListener("mousemove", (e) => onMove(e.clientX));
+        window.addEventListener("mouseup", onUp);
+
+        stage.addEventListener("touchstart", (e) => onDown(e.touches[0].clientX), { passive: true });
+        stage.addEventListener("touchmove", (e) => onMove(e.touches[0].clientX), { passive: true });
+        stage.addEventListener("touchend", onUp);
+
+        if (btnPrev) btnPrev.addEventListener("click", () => { rotY += stepDeg; });
+        if (btnNext) btnNext.addEventListener("click", () => { rotY -= stepDeg; });
+        if (btnToggle) {
+          btnToggle.addEventListener("click", () => {
+            autoSpin = !autoSpin;
+            btnToggle.textContent = autoSpin ? "⏸ थांबवा" : "▶ फिरवा";
+          });
+        }
+
+        function spinLoop() {
+          if (autoSpin && !dragging && currentPage === 4) {
+            rotY -= 0.25;
+          }
+          ring.style.transform = `rotateY(${rotY}deg)`;
+          requestAnimationFrame(spinLoop);
+        }
+        spinLoop();
+      }
+
+      /* =========================================================================
+         10. PAGE 15: 6 3D FLIP PROMISE CARDS
+         ========================================================================= */
+      function initPromises() {
+        const grid = document.getElementById("promiseGrid");
+        if (!grid) return;
+
+        const promises = [
+          { icon: "👑", front: "तुझं हसू", back: "माझ्या इगोपेक्षा तुझं हसू नेहमीच जिंकेल." },
+          { icon: "🌙", front: "तुझा अबोला", back: "पुन्हा कधीच तुला रुसायला लावणार नाही." },
+          { icon: "🙏", front: "प्रामाणिक माफी", back: "माझी चूक मी नेहमी मनापासून मान्य करेन." },
+          { icon: "🤝", front: "तुझ्यासाठी साथ", back: "प्रत्येक संकटात मी कायम तुझ्या पाठीशी असेन." },
+          { icon: "💓", front: "तुझी काळजी", back: "तुझ्या भावनांची मी जीवापाड काळजी घेईन." },
+          { icon: "♾️", front: "कायम तुझाच", back: "आयुष्यभर फक्त तुझ्याच सोबत राहीन ❤️" }
+        ];
+
+        promises.forEach((p) => {
+          const card = document.createElement("div");
+          card.className = "flip-card";
+          card.innerHTML = `
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <span class="text-2xl mb-1">${p.icon}</span>
+                <span class="font-poetic text-sm font-semibold text-pink-50">${p.front}</span>
+                <span class="text-[10px] text-pink-200/70 mt-1">टॅप कर ✨</span>
+              </div>
+              <div class="flip-face flip-back">
+                <p class="text-[12px] leading-snug text-pink-50/95">${p.back}</p>
+              </div>
+            </div>
+          `;
+          card.addEventListener("click", (e) => {
+            card.classList.toggle("flipped");
+            AtmosphereFX.burst(e.clientX, e.clientY, 10, true);
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      /* =========================================================================
+         11. PAGE 16: 3D CANDLE & PEACE AURORA TRANSFORMATION
+         ========================================================================= */
+      function initCandle() {
+        const stage = document.getElementById("candleStage");
+        const btnBlow = document.getElementById("btnBlowCandle");
+        const prompt = document.getElementById("candlePrompt");
+        const msg = document.getElementById("candleMsg");
+        if (!stage) return;
+
+        let blown = false;
+        function blow() {
+          if (blown) return;
+          blown = true;
+          stage.classList.add("extinguished");
+          if (btnBlow) btnBlow.classList.add("hidden");
+          document.body.classList.add("peace-mode");
+
+          for (let i = 0; i < 7; i++) {
+            const puff = document.createElement("span");
+            puff.className = "smoke-puff";
+            puff.style.setProperty("--sx", `${(Math.random() - 0.5) * 44}px`);
+            puff.style.animationDelay = `${i * 0.1}s`;
+            stage.appendChild(puff);
+            setTimeout(() => puff.remove(), 1800);
+          }
+
+          const r = stage.getBoundingClientRect();
+          AtmosphereFX.burst(r.left + r.width / 2, r.top + 42, 34, true);
+          if (prompt) prompt.textContent = "तुझा सगळा राग हवेत विरून गेला... ❤️";
+          if (msg) msg.classList.remove("hidden");
+        }
+
+        stage.addEventListener("click", blow);
+        stage.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            blow();
+          }
+        });
+        if (btnBlow) btnBlow.addEventListener("click", blow);
+      }
+
+      /* =========================================================================
+         12. PAGE 17: GRAND 3D FINALE
+         ========================================================================= */
+      function initFinale() {
+        const box = document.getElementById("finaleBox");
+        const btnForgive = document.getElementById("btnForgive");
+        const btnAngry = document.getElementById("btnAngry");
+        const pleaText = document.getElementById("pleaText");
+        const askDiv = document.getElementById("finaleAsk");
+        const successDiv = document.getElementById("finaleSuccess");
+        const btnRestart = document.getElementById("btnRestart");
+        if (!box || !btnForgive || !btnAngry) return;
+
+        const cheeky = [
+          "असं करू नको ना अनिषू 🥺",
+          "प्लीज ना, एकदा हसून टाक! ❤️",
+          "हा पर्याय आज बंद आहे 😉",
+          "माफ कर ना या वेड्या आशुला! ✨"
+        ];
+        let dodges = 0;
+
+        function dodge(e) {
+          if (e) e.preventDefault();
+          const bRect = box.getBoundingClientRect();
+          const aRect = btnAngry.getBoundingClientRect();
+          const pad = 16;
+          const maxX = Math.max(bRect.width - aRect.width - pad * 2, 20);
+          const maxY = Math.max(bRect.height - aRect.height - pad * 2, 20);
+
+          btnAngry.style.position = "absolute";
+          btnAngry.style.left = `${pad + Math.random() * maxX}px`;
+          btnAngry.style.top = `${pad + Math.random() * maxY}px`;
+          btnAngry.style.transform = `rotate(${(Math.random() - 0.5) * 24}deg)`;
+          btnAngry.textContent = cheeky[dodges % cheeky.length];
+          if (pleaText) pleaText.textContent = cheeky[dodges % cheeky.length];
+          dodges++;
+          btnForgive.style.transform = `scale(${Math.min(1 + dodges * 0.08, 1.35)})`;
+        }
+
+        btnAngry.addEventListener("pointerdown", dodge);
+        btnAngry.addEventListener("mouseenter", dodge);
+        btnAngry.addEventListener("click", dodge);
+
+        btnForgive.addEventListener("click", () => {
+          if (askDiv) askDiv.classList.add("hidden");
+          if (successDiv) {
+            successDiv.classList.remove("hidden");
+            successDiv.classList.add("flex");
+          }
+          AtmosphereFX.celebrate();
+          if (navigator.vibrate) {
+            try { navigator.vibrate([40, 50, 80, 40, 100]); } catch (_) {}
+          }
+        });
+
+        if (btnRestart) {
+          btnRestart.addEventListener("click", () => {
+            if (successDiv) {
+              successDiv.classList.add("hidden");
+              successDiv.classList.remove("flex");
+            }
+            if (askDiv) askDiv.classList.remove("hidden");
+            goToPage(2);
+          });
+        }
+      }
+
+      /* =========================================================================
+         SAFE BOOTSTRAP — Runs Immediately (Not Blocked by window.onload)
+         ========================================================================= */
+      function bootstrapApp() {
+        const modules = [
+          ["AtmosphereFX", () => AtmosphereFX.init()],
+          ["3DParticleHeart", init3DParticleHeart],
+          ["VideoScratchPages", initVideoScratchPages],
+          ["RouterAndGestures", initRouterAndGestures],
+          ["FingerprintUnlock", initFingerprintUnlock],
+          ["Envelope", initEnvelope],
+          ["QuoteCoverflow", initQuoteCoverflow],
+          ["PhotoWall", initPhotoWall],
+          ["Promises", initPromises],
+          ["Candle", initCandle],
+          ["Finale", initFinale]
+        ];
+
+        modules.forEach(([name, fn]) => {
+          try {
+            fn();
+          } catch (err) {
+            console.error(`Module [${name}] initialization error:`, err);
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootstrapApp);
+      } else {
+        bootstrapApp();
+      }
+    })();
+  </script>
+</body>
+</html>
